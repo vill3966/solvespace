@@ -356,4 +356,4 @@ and debug SolveSpace.
 
 ## License
 
-SolveSpace is distributed under the terms of the [GPL v3](COPYING.txt) or later. 
+SolveSpace is distributed under the terms of the [GPL v3](COPYING.txt) or later.  
