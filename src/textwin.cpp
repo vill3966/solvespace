@@ -44,7 +44,7 @@ public:
             : variable(variable), tooltip(tooltip), iconName(iconName) {}
 
     std::string Tooltip() override {
-        return ((*variable) ? "Hide " : "Show ") + tooltip;
+        return ((*variable) ? "Скрыть " : "Показать ") + tooltip;
     }
 
     void Draw(UiCanvas *uiCanvas, int x, int y, bool asHovered) override {
@@ -78,9 +78,9 @@ public:
 
     std::string Tooltip() override {
         if(*variable) {
-            return "Don't make faces selectable with mouse";
+            return "Запретить выбор граней мышью";
         } else {
-            return "Make faces selectable with mouse";
+            return "Разрешить выбор граней мышью";
         }
     }
 };
@@ -148,35 +148,35 @@ public:
 static SpacerButton   spacerButton;
 
 static ShowHideButton workplanesButton =
-    { &(SS.GW.showWorkplanes),   "workplane",     "workplanes from inactive groups" };
+    { &(SS.GW.showWorkplanes),   "workplane",     "рабочие плоскости неактивных групп" };
 static ShowHideButton normalsButton =
-    { &(SS.GW.showNormals),      "normal",        "normals"                         };
+    { &(SS.GW.showNormals),      "normal",        "нормали"                         };                         };
 static ShowHideButton pointsButton =
-    { &(SS.GW.showPoints),       "point",         "points"                          };
+    { &(SS.GW.showPoints),       "point",         "точки"                           };                          };
 static ShowHideButton constructionButton =
-    { &(SS.GW.showConstruction), "construction",  "construction entities"           };
+    { &(SS.GW.showConstruction), "construction",  "вспомогательные элементы"        };
 static TriStateButton constraintsButton  = {
     (unsigned *)(&(SS.GW.showConstraints)),
     {(unsigned)GraphicsWindow::ShowConstraintMode::SCM_SHOW_ALL,
      (unsigned)GraphicsWindow::ShowConstraintMode::SCM_SHOW_DIM,
      (unsigned)GraphicsWindow::ShowConstraintMode::SCM_NOSHOW},
-    {"Show only dimensions", "Hide constraints and dimensions", "Show constraints and dimensions"},
+    {"Показать только размеры", "Скрыть ограничения и размеры", "Показать ограничения и размеры"},
     {"constraint", "constraint-dimo", "constraint-wo"}};
 static FacesButton facesButton;
 static ShowHideButton shadedButton =
-    { &(SS.GW.showShaded),       "shaded",        "shaded view of solid model"      };
+    { &(SS.GW.showShaded),       "shaded",        "затенённый вид модели"           };
 static ShowHideButton edgesButton =
-    { &(SS.GW.showEdges),        "edges",         "edges of solid model"            };
+    { &(SS.GW.showEdges),        "edges",         "рёбра модели"                    };
 static ShowHideButton outlinesButton =
-    { &(SS.GW.showOutlines),     "outlines",      "outline of solid model"          };
+    { &(SS.GW.showOutlines),     "outlines",      "контуры модели"                  };
 static ShowHideButton meshButton =
-    { &(SS.GW.showMesh),         "mesh",          "triangle mesh of solid model"    };
+    { &(SS.GW.showMesh),         "mesh",          "треугольную сетку модели"        };
 static TriStateButton occludedLinesButton = {
     (unsigned *)(&(SS.GW.drawOccludedAs)),
     {(unsigned)GraphicsWindow::DrawOccludedAs::INVISIBLE,
      (unsigned)GraphicsWindow::DrawOccludedAs::STIPPLED,
      (unsigned)GraphicsWindow::DrawOccludedAs::VISIBLE},
-    {"Stipple occluded lines", "Draw occluded lines", "Don't draw occluded lines"},
+    {"Скрытые линии пунктиром", "Показывать скрытые линии", "Не показывать скрытые линии"},
     {"occluded-invisible", "occluded-stippled", "occluded-visible"}};
 
 static Button *buttons[] = {
@@ -580,7 +580,7 @@ void TextWindow::Show() {
         ShowHeader(false);
         Printf(false, "");
         Printf(false, "%s", SS.GW.pending.description);
-        Printf(true, "%Fl%f%Ll(cancel operation)%E",
+        Printf(true, "%Fl%f%Ll(отменить операцию)%E",
             &TextWindow::ScreenUnselectAll);
     } else if((gs.n > 0 || gs.constraints > 0) &&
                                     shown.screen != Screen::PASTE_TRANSFORMED)
