@@ -150,9 +150,9 @@ static SpacerButton   spacerButton;
 static ShowHideButton workplanesButton =
     { &(SS.GW.showWorkplanes),   "workplane",     "рабочие плоскости неактивных групп" };
 static ShowHideButton normalsButton =
-    { &(SS.GW.showNormals),      "normal",        "нормали"                         };                         };
+    { &(SS.GW.showNormals),      "normal",        "нормали"                         };
 static ShowHideButton pointsButton =
-    { &(SS.GW.showPoints),       "point",         "точки"                           };                          };
+    { &(SS.GW.showPoints),       "point",         "точки"                           };
 static ShowHideButton constructionButton =
     { &(SS.GW.showConstruction), "construction",  "вспомогательные элементы"        };
 static TriStateButton constraintsButton  = {
